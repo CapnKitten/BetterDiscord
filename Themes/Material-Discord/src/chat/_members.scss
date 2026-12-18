@@ -7,6 +7,9 @@
  *
  */
 
+$activityWrapper: "div:has(#{ $memberActivityContainer })";
+$plainWrapper: "div:not([class]):not([style]):not([aria-hidden])";
+
 #{ $membersWrap },
 #{ $membersContainer } {
 	background-color: transparent;
@@ -39,9 +42,9 @@
 
 		#{ $listItemLayout } {
 			width: calc(100% - (var(--scrollbar-width) + 2px));
-			margin-inline-start: 8px;
+			margin-inline-start: var(--space-8);
 			padding-block: 0;
-			padding-inline: 8px;
+			padding-inline: var(--space-8);
 			transition: 200ms ease all;
 		}
 
@@ -75,7 +78,7 @@
 }
 
 #{ $botTag } {
-	border-radius: 8px !important;
+	border-radius: var(--space-8) !important;
 
 	&#{ $botTagRegular } {
 		background-color: hsl(var(--accent-hsl--material-you));
@@ -92,10 +95,11 @@
 /* MEMBERS LIST -> ACTIVITIES */
 
 #{ $memberActivityContainer } {
-	padding-block: 8px;
-	padding-inline: 12px 8px;
+	margin-block-start: 2px;
+	padding-block: var(--space-8);
+	padding-inline: var(--space-12) var(--space-8);
     background-color: var(--card-color-filled);
-    border-radius: var(--card-radius-big);
+    border-radius: var(--space-4);
 	border: none;
     transition: var(--default-time) var(--default-animation) background-color;
 
@@ -105,5 +109,29 @@
 
     #{ $memberActivityThumbnail } {
         border-radius: calc(var(--card-radius-big) / 1.6);
+    }
+}
+
+#{ $membersContent } {
+    > #{ $activityWrapper } {
+        &:not(#{ $activityWrapper } + #{ $activityWrapper }) {
+            #{ $memberActivityContainer } {
+                border-start-start-radius: var(--card-radius-big);
+                border-start-end-radius: var(--card-radius-big);
+            }
+        }
+
+        &:not(:has(+ #{ $plainWrapper })) {
+            #{ $memberActivityContainer } {
+                border-end-start-radius: var(--card-radius-big);
+                border-end-end-radius: var(--card-radius-big);
+            }
+        }
+
+        &:not(#{ $activityWrapper } + #{ $activityWrapper }):not(:has(+ #{ $plainWrapper })) {
+            #{ $memberActivityContainer } {
+                border-radius: var(--card-radius-big);
+            }
+        }
     }
 }

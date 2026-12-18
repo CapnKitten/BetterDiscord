@@ -402,3 +402,32 @@
 		z-index: 3;
 	}
 }
+
+/* CHAT AREA -> SERVER DISCOVERABLE BAR */
+
+#{ $discoverableBar } {
+    margin-block-start: var(--space-8);
+    background-color: var(--accent-secondary-color);
+    border-radius: 20px;
+    border: none;
+    box-shadow: var(--shadow-soft);
+
+    &::before {
+        display: none;
+    }
+}
+
+#{ $discoverableBarArrow } {
+    inset-block-end: anchor(--pinot-member-notice top);
+
+    path {
+        &[fill="var(--background-base-lower)"] {
+            fill: var(--accent-secondary-color) !important;
+        }
+
+        &[fill="var(--background-feedback-mod-info)"],
+        &[stroke="var(--inlinenotice-border-info)"] {
+            display: none;
+        }
+    }
+}

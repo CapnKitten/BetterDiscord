@@ -28,6 +28,16 @@
 		&#{ $channelTextAreaDisabled } {
 			opacity: 0.8;
 
+			&:has(#{ $channelTextAreaAttachWrapper }) {
+				#{ $textArea } {
+
+				}
+
+				#{ $slateTextArea } {
+					margin-inline-start: 0;
+				}
+			}
+
 			#{ $channelTextAreaScrollable } {
 				margin-inline-end: var(--main-textarea-inner-padding);
 				scrollbar-width: none;
@@ -38,18 +48,18 @@
 			}
 
 			#{ $slateTextArea } {
+				inset-inline: 0;
 				margin-inline-start: var(--space-16);
 			}
 
 			#{ $textAreaSlate } {
 				width: calc(100% + var(--scrollbar-width));
 				height: var(--custom-channel-textarea-text-area-height) !important;
-				margin-inline: 0;
 			}
 
 			#{ $textAreaPlaceholder } {
 				line-height: var(--custom-channel-textarea-text-area-height);
-				padding: 0;
+				padding-block: 0;
 			}
 		}
 	}
@@ -62,7 +72,6 @@
 		border-radius: calc(var(--main-textarea-radius) - var(--main-textarea-inner-padding));
 		opacity: 1;
 
-
 		&#{ $channelTextAreaHasStackedBar } {
 			border-radius: 0 0 var(--main-textarea-radius) calc(var(--main-textarea-radius) / 2);
 		}
@@ -70,28 +79,35 @@
 
 	#{ $textAreaSlate } {
 		min-height: calc(var(--main-textarea-height) - (var(--main-textarea-inner-padding) * 2));
-		margin-inline-start: calc(var(--main-textarea-inner-padding) * 2);
-		margin-inline-end: var(--main-textarea-inner-padding);
 		background-color: var(--main-textarea-inner-color);
 		border-radius: calc(var(--main-textarea-radius) - var(--main-textarea-inner-padding));
 	}
 
 	#{ $slateTextArea } {
 		min-height: calc(var(--main-textarea-height) - (var(--main-textarea-inner-padding) * 2));
-		margin-inline-start: var(--main-textarea-height);
 		padding-block: calc(((var(--main-textarea-height) - (var(--main-textarea-inner-padding) * 2)) - var(--chat-markup-line-height)) / 2);
-		padding-inline: 0 var(--space-16);
+		padding-inline: 0 var(--space-12);
+
+		&#{ $textAreaPlaceholder } {
+			color: var(--text-muted);
+		}
 	}
 
-	#{ $textAreaDisabled } {
-        #{ $textAreaPlaceholder } {
-            padding-inline-start: 16px;
-        }
-    }
+	&:has(#{ $channelTextAreaAttachWrapper }) {
+		#{ $textAreaPlaceholder } {
+			padding-inline-start: calc((var(--main-textarea-height) + var(--main-textarea-inner-padding)) + var(--space-4));
+		}
+	}
+
+	&:has(#{ $channelTextAreaDisabled }) {
+		#{ $channelTextAreaInner } {
+			width: calc(100% + (var(--main-textarea-inner-padding) * 2));
+		}
+	}
 
 	#{ $channelTextAreaInner } {
-		padding-inline-start: var(--main-textarea-inner-padding);
-		padding-inline-end: calc(var(--main-textarea-inner-padding));
+		padding-inline-start: 0;
+		border-radius: calc(var(--main-textarea-radius) - var(--main-textarea-inner-padding));
 		overflow: hidden;
 	}
 
@@ -138,9 +154,13 @@
 	#{ $channelTextAreaAttachWrapper } {
 		width: calc(var(--main-textarea-height) - var(--main-textarea-inner-padding) * 2);
 		height: calc(var(--main-textarea-height) - var(--main-textarea-inner-padding) * 2);
-		margin-inline-end: calc((var(--main-textarea-height) + var(--main-textarea-inner-padding)) * -1);
 		padding: 0;
 		z-index: 2;
+
+		~ #{ $textAreaSlate } {
+			margin-inline-start: calc((var(--main-textarea-height) + var(--main-textarea-inner-padding)) * -1);
+			padding-inline-start: calc((var(--main-textarea-height) + var(--main-textarea-inner-padding)) + var(--space-4));
+		}
 	}
 
 	#{ $channelTextAreaAttachButton } {
@@ -191,10 +211,6 @@
 			margin-inline-end: 8px;
 		}
 	}
-}
-
-#{ $textAreaPlaceholder } {
-	color: var(--text-muted);
 }
 
 #{ $channelTextAreaFloatingBars } {
